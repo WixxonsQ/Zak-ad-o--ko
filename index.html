@@ -1,0 +1,118 @@
+<!-- ZAKŁAD - BEZPOŚREDNIO -->
+<section class="section" style="background: rgba(255, 77, 141, 0.1); border: 2px solid #ff4d8d;">
+    <div style="text-align: center; padding: 30px;">
+        <h2 class="section-title" style="color: #ff4d8d;">
+            <i class="fas fa-handshake"></i> CZĘŚĆ ZAKŁADU
+        </h2>
+        
+        <div style="max-width: 600px; margin: 0 auto;">
+            <p style="color: #ffb3d9; font-size: 1.2rem; margin-bottom: 20px;">
+                Oliwia, zgodnie z naszym zakładem i wprost pytam:
+            </p>
+            
+            <div style="
+                background: rgba(255, 255, 255, 0.1);
+                padding: 25px;
+                border-radius: 15px;
+                margin: 25px 0;
+                border: 2px dashed #ff4d8d;
+            ">
+                <p style="
+                    color: #fff;
+                    font-size: 1.8rem;
+                    font-weight: bold;
+                    text-align: center;
+                    line-height: 1.4;
+                ">
+                    "Czy pójdziemy razem do łóżka?"
+                </p>
+                
+                <div style="display: flex; justify-content: center; gap: 30px; margin-top: 20px;">
+                    <div style="text-align: center;">
+                        <div style="color: #4dff88; font-size: 1.5rem;">✅</div>
+                        <div style="color: #ffb3d9; margin-top: 5px;">Tak</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="color: #ff4d4d; font-size: 1.5rem;">❌</div>
+                        <div style="color: #ffb3d9; margin-top: 5px;">Nie</div>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="color: #ff80bf; font-size: 1.1rem; margin-top: 20px;">
+                <i class="fas fa-info-circle"></i> 
+                Odpowiedź już znam, ale czy tylko ja wygrałem ❤️
+            </p>
+            
+            <!-- Zabawne potwierdzenie -->
+            <div style="margin-top: 30px;">
+                <button onclick="showResponse()" style="
+                    background: #ff4d8d;
+                    color: white;
+                    border: none;
+                    padding: 12px 30px;
+                    font-size: 1.1rem;
+                    border-radius: 25px;
+                    cursor: pointer;
+                    transition: 0.3s;
+                ">
+                    Kliknij by potwierdzić Twoją odpowiedź
+                </button>
+                
+                <div id="responseBox" style="
+                    display: none;
+                    margin-top: 20px;
+                    padding: 20px;
+                    background: rgba(77, 255, 136, 0.15);
+                    border-radius: 10px;
+                    border: 2px solid #4dff88;
+                ">
+                    <p style="color: #4dff88; font-size: 1.3rem; margin: 0;">
+                        ✅ Odpowiedź zaakceptowana!<br>
+                        <span style="font-size: 1rem; color: #ffb3d9;">
+                            Zakład wygrany (przez nas oboje) ❤️
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function showResponse() {
+        const box = document.getElementById('responseBox');
+        box.style.display = 'block';
+        
+        // Dodaj serduszka
+        for(let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-30px';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            heart.style.opacity = '0.8';
+            heart.style.zIndex = '9999';
+            heart.style.animation = `heartFall ${Math.random() * 2 + 1}s linear forwards`;
+            
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+        
+        // Dodaj animację jeśli nie istnieje
+        if(!document.querySelector('#heartFallStyle')) {
+            const style = document.createElement('style');
+            style.id = 'heartFallStyle';
+            style.textContent = `
+                @keyframes heartFall {
+                    to {
+                        transform: translateY(100vh) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+</script>
